@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Market Basket Cross-Sell Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--surf:#f6f2fa;--ink:#3E2C5C;--mut:#6b5a85;--line:#d9cce8;--p:#3E2C5C;--lav:#B69AD2;--g:#429155;--lime:#95E913;--node:#3E2C5C;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15101d;--surf:#1f1830;--ink:#efe9f6;--mut:#b7a8cc;--line:#3a2f50;--node:#B69AD2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15101d;--surf:#1f1830;--ink:#efe9f6;--mut:#b7a8cc;--line:#3a2f50;--node:#B69AD2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif}
+header{background:var(--p);color:#fff;padding:16px 20px;border-bottom:5px solid var(--lime)}
+h1{margin:0;font-size:22px;font-weight:650}header p{margin:2px 0 0;color:var(--lav)}
+main{padding:14px 20px 28px;display:grid;gap:14px;max-width:1280px;margin:auto}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.box b{display:block;color:var(--mut);font-weight:500;font-size:12px;margin-bottom:4px}
+select,input[type=range]{width:100%;accent-color:var(--g)}select{padding:6px;background:var(--bg);color:var(--ink);border:1px solid var(--p);border-radius:6px}
+.k{font-size:22px;font-weight:650;color:var(--g)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+h2{margin:0 0 8px;font-size:14px}.sc{overflow:auto;max-width:100%}
+table{border-collapse:collapse;font-size:12px}th,td{padding:4px 6px;border:1px solid var(--line);text-align:center;white-space:nowrap}
+.m th.c{writing-mode:vertical-rl;background:var(--p);color:#fff;height:112px}.m th.r,.t th{background:var(--p);color:#fff}.m th.r{text-align:left}
+.t td:nth-child(-n+2){text-align:left}.t th{position:sticky;top:0}
+svg text{fill:var(--ink);font-size:10px;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.empty{color:var(--mut);padding:12px}
+</style></head><body>
+<header><h1>Market basket cross-sell dashboard</h1><p>Apriori rules from 8,000 retail baskets</p></header>
+<main>
+<div class="bar">
+<div class="box"><b>Trigger product</b><select id="sel"></select></div>
+<div class="box"><b>Minimum confidence: <span id="mcv"></span></b><input id="mc" type="range" min="0.4" max="1" step="0.05" value="0.4"></div>
+<div class="box"><b>Rules shown</b><span class="k" id="k1"></span></div>
+<div class="box"><b>Max lift</b><span class="k" id="k2"></span></div>
+<div class="box"><b>Average confidence</b><span class="k" id="k3"></span></div>
+</div>
+<div class="two">
+<div class="box"><h2>Product Cross-Sell Affinity Matrix (Lift Score)</h2><div class="sc" id="mx"></div></div>
+<div class="box"><h2>Category Co-Purchase Network Graph</h2><svg id="nw" viewBox="0 0 660 340" width="100%"></svg></div>
+</div>
+<div class="box"><h2>Association Rules (sorted by lift)</h2><div class="sc" style="max-height:340px" id="tb"></div></div>
+</main>
+<script>
+const D={"n":["Arabica Coffee","Artisan Bread","Body Wash","Conditioner","Croissant","Guacamole","Laptop Sleeve","Marinara Sauce","Oat Creamer","Organic Butter","Parmesan Cheese","Pasta Penne","Raw Sugar","Salsa Dip","Shampoo","Strawberry Jam","Tortilla Chips","USB-C Hub","Whole Milk","Wireless Mouse"],"r":[[[10],[7],0.1218,1.0,8.21,0],[[7],[10],0.1218,1.0,8.21,0],[[7],[11],0.1218,1.0,8.21,0],[[11],[7],0.1218,1.0,8.21,0],[[10],[11],0.1218,1.0,8.21,0],[[11],[10],0.1218,1.0,8.21,0],[[7,10],[11],0.1218,1.0,8.21,1],[[10,11],[7],0.1218,1.0,8.21,1],[[7,11],[10],0.1218,1.0,8.21,1],[[10],[7,11],0.1218,1.0,8.21,0],[[7],[10,11],0.1218,1.0,8.21,0],[[11],[7,10],0.1218,1.0,8.21,0],[[2],[3],0.1226,1.0,8.15,0],[[3],[2],0.1226,1.0,8.15,0],[[2],[14],0.1226,1.0,8.15,0],[[14],[2],0.1226,1.0,8.15,0],[[3],[14],0.1226,1.0,8.15,0],[[14],[3],0.1226,1.0,8.15,0],[[2,3],[14],0.1226,1.0,8.15,1],[[2,14],[3],0.1226,1.0,8.15,1],[[3,14],[2],0.1226,1.0,8.15,1],[[2],[3,14],0.1226,1.0,8.15,0],[[3],[2,14],0.1226,1.0,8.15,0],[[14],[2,3],0.1226,1.0,8.15,0],[[8],[12],0.124,1.0,8.06,0],[[12],[8],0.124,1.0,8.06,0],[[0,8],[12],0.124,1.0,8.06,1],[[0,12],[8],0.124,1.0,8.06,1],[[8],[0,12],0.124,1.0,8.06,0],[[12],[0,8],0.124,1.0,8.06,0],[[17],[6],0.128,1.0,7.81,0],[[6],[17],0.128,1.0,7.81,0],[[6],[19],0.128,1.0,7.81,0],[[19],[6],0.128,1.0,7.81,0],[[17],[19],0.128,1.0,7.81,0],[[19],[17],0.128,1.0,7.81,0],[[6,17],[19],0.128,1.0,7.81,1],[[17,19],[6],0.128,1.0,7.81,1],[[6,19],[17],0.128,1.0,7.81,1],[[17],[6,19],0.128,1.0,7.81,0],[[6],[17,19],0.128,1.0,7.81,0],[[19],[6,17],0.128,1.0,7.81,0],[[13],[5],0.1288,1.0,7.77,0],[[5],[13],0.1288,1.0,7.77,0],[[5],[16],0.1288,1.0,7.77,0],[[16],[5],0.1288,1.0,7.77,0],[[13],[16],0.1288,1.0,7.77,0],[[16],[13],0.1288,1.0,7.77,0],[[5,13],[16],0.1288,1.0,7.77,1],[[13,16],[5],0.1288,1.0,7.77,1],[[5,16],[13],0.1288,1.0,7.77,1],[[13],[5,16],0.1288,1.0,7.77,0],[[5],[13,16],0.1288,1.0,7.77,0],[[16],[5,13],0.1288,1.0,7.77,0],[[9],[1],0.1194,1.0,4.03,0],[[15],[1],0.1289,1.0,4.03,0],[[1],[18],0.2482,1.0,4.03,0],[[18],[1],0.2482,1.0,4.03,0],[[9],[18],0.1194,1.0,4.03,0],[[15],[18],0.1289,1.0,4.03,0],[[1,9],[18],0.1194,1.0,4.03,1],[[9,18],[1],0.1194,1.0,4.03,1],[[9],[1,18],0.1194,1.0,4.03,0],[[1,15],[18],0.1289,1.0,4.03,1],[[15,18],[1],0.1289,1.0,4.03,1],[[15],[1,18],0.1289,1.0,4.03,0],[[1],[15],0.1289,0.5191,4.03,0],[[18],[15],0.1289,0.5191,4.03,0],[[1,18],[15],0.1289,0.5191,4.03,1],[[1],[15,18],0.1289,0.5191,4.03,0],[[18],[1,15],0.1289,0.5191,4.03,0],[[1],[9],0.1194,0.4809,4.03,0],[[18],[9],0.1194,0.4809,4.03,0],[[1,18],[9],0.1194,0.4809,4.03,1],[[1],[9,18],0.1194,0.4809,4.03,0],[[18],[1,9],0.1194,0.4809,4.03,0],[[4],[0],0.1266,1.0,3.99,0],[[8],[0],0.124,1.0,3.99,0],[[12],[0],0.124,1.0,3.99,0],[[8,12],[0],0.124,1.0,3.99,1],[[0],[4],0.1266,0.5052,3.99,0],[[0],[8],0.124,0.4948,3.99,0],[[0],[12],0.124,0.4948,3.99,0],[[0],[8,12],0.124,0.4948,3.99,0]]},N=D.n;
+const R=D.r.map(x=>({a:x[0].map(i=>N[i]).join(", "),c:x[1].map(i=>N[i]).join(", "),one:x[0].length==1&&x[1].length==1,s:x[2],f:x[3],l:x[4],red:x[5],sa:x[0].length==1}));
+const ones=R.filter(r=>r.one),L=ones.map(r=>r.l),lo=Math.min(...L),hi=Math.max(...L);
+let sel="",mc=0.4;
+const $=id=>document.getElementById(id),ok=r=>(!sel||r.a==sel)&&r.f>=mc-1e-9;
+const mix=t=>{const A=[182,154,210],B=[62,44,92];return"rgb("+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(",")+")"};
+const prods=[...new Set(R.filter(r=>r.sa).map(r=>r.a))].sort();
+$("sel").innerHTML='<option value="">All products</option>'+prods.map(p=>`<option>${p}</option>`).join("");
+$("sel").onchange=e=>{sel=e.target.value;draw()};$("mc").oninput=e=>{mc=+e.target.value;draw()};
+// network layout: one circle per connected group of products
+const par={};const f=x=>par[x]==x?x:(par[x]=f(par[x]));
+ones.forEach(r=>{par[r.a]??=r.a;par[r.c]??=r.c});ones.forEach(r=>{par[f(r.a)]=f(r.c)});
+const grp={};Object.keys(par).forEach(n=>(grp[f(n)]??=[]).push(n));
+const pos={};Object.values(grp).forEach((g,i)=>g.forEach((n,j)=>{const t=-Math.PI/2+2*Math.PI*j/g.length;pos[n]=[110+(i%3)*220+62*Math.cos(t),90+Math.floor(i/3)*170+50*Math.sin(t)]}));
+const pairs={};ones.forEach(r=>{const k=[r.a,r.c].sort().join("|");const p=pairs[k]??={a:r.a,c:r.c,l:0,on:false};p.l=Math.max(p.l,r.l);p.on=p.on||ok(r)});
+function draw(){
+ $("mcv").textContent=mc.toFixed(2);
+ const v=R.filter(ok);
+ $("k1").textContent=v.length;$("k2").textContent=v.length?Math.max(...v.map(r=>r.l)).toFixed(2):"–";
+ $("k3").textContent=v.length?Math.round(100*v.reduce((s,r)=>s+r.f,0)/v.length)+"%":"–";
+ // matrix
+ const m=ones.filter(ok),rows=[...new Set(m.map(r=>r.a))].sort(),cols=[...new Set(m.map(r=>r.c))].sort();
+ $("mx").innerHTML=m.length?'<table class="m"><tr><th></th>'+cols.map(c=>`<th class="c">${c}</th>`).join("")+"</tr>"+rows.map(a=>`<tr><th class="r">${a}</th>`+cols.map(c=>{const r=m.find(x=>x.a==a&&x.c==c);if(!r)return"<td></td>";const t=(r.l-lo)/(hi-lo||1);return`<td style="background:${mix(t)};color:${t>.45?"#fff":"#3E2C5C"}">${r.l.toFixed(2)}</td>`}).join("")+"</tr>").join("")+"</table>":'<div class="empty">No rules match. Lower the minimum confidence.</div>';
+ // network
+ $("nw").innerHTML=Object.values(pairs).map(p=>{const[x1,y1]=pos[p.a],[x2,y2]=pos[p.c];return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#429155" stroke-width="${p.l/2.2}" opacity="${p.on?.9:.12}"/>`}).join("")
+  +Object.keys(pos).map(n=>{const[x,y]=pos[n],on=n==sel;return`<g data-n="${n}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${on?11:8}" fill="${on?"#95E913":"var(--node)"}" stroke="#3E2C5C" stroke-width="2"/><text x="${x}" y="${y+(y%170>90?20:-14)}" text-anchor="middle">${n}</text></g>`}).join("");
+ $("nw").querySelectorAll("g").forEach(g=>g.onclick=()=>{const n=g.dataset.n;sel=sel==n?"":n;$("sel").value=sel;draw()});
+ // table
+ const t=R.filter(r=>ok(r)&&!r.red).sort((a,b)=>b.l-a.l||b.f-a.f);
+ $("tb").innerHTML=t.length?'<table class="t"><tr><th>Antecedent</th><th>Consequent</th><th>support</th><th>confidence</th><th>lift</th></tr>'+t.map(r=>`<tr><td>${r.a}</td><td>${r.c}</td><td>${(r.s*100).toFixed(1)}%</td><td style="background:linear-gradient(90deg,#95E913 ${r.f*100}%,transparent ${r.f*100}%);color:#3E2C5C">${Math.round(r.f*100)}%</td><td>${r.l.toFixed(2)}</td></tr>`).join("")+"</table>":'<div class="empty">No rules match.</div>';
+}
+draw();
+</script></body></html>
