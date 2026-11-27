@@ -1,21 +1,91 @@
 # Marketing Analytics Course Repository
 
-This repository contains the materials and files I am uploading for my Marketing Analytics course. It is used to store course-related analysis, notebooks, and supporting work created during the course.
+This repository contains course assignments and supporting outputs for **DS 4115 Marketing Analytics**. It brings together digital funnel analysis, customer segmentation, market-basket analysis, dashboards, and final reports created during the course.
 
-## Purpose
+## Course Work
 
-The goal of this repository is to keep all relevant marketing analytics assignments, exploratory data analysis, and coursework outputs in one place for review and submission.
+### Lab 2 — Digital Conversion Funnel EDA
 
-## Contents
+[`Lab2_improvised_Funnel_EDA.ipynb`](Lab2_improvised_Funnel_EDA.ipynb) uses synthetic GA4-style session logs to analyze a digital conversion funnel.
 
-- `Lab2_improvised_Funnel_EDA.ipynb` – notebook containing exploratory data analysis and funnel-related marketing analysis work.
-- Additional course files and assets may be added as needed throughout the term.
+It includes:
 
-## Notes
+- Generation of 20,000 reproducible synthetic sessions
+- Funnel stages: session start → add to cart → purchase
+- Conversion and step-to-step drop-off calculations
+- Missing-value detection and median imputation
+- Device-category and engagement analysis
+- Correlation analysis and visualization
+- Data-quality validation checks
 
-- This repository is intended for academic and learning purposes.
-- Files may be updated, revised, or expanded as coursework progresses.
+**Key libraries:** `pandas`, `numpy`, `matplotlib`, `seaborn`
+
+### Lab 3 — RFM Segmentation and Tableau Reporting
+
+[`Lab3_RFM_KMeans_Tableau_Report.pdf`](Lab3_RFM_KMeans_Tableau_Report.pdf) is the final Lab 3 report covering RFM-based customer segmentation and K-Means clustering.
+
+### Lab 4 — Market Basket and Cross-Sell Analysis
+
+[`Lab4_Market_Basket_Apriori.ipynb`](Lab4_Market_Basket_Apriori.ipynb) builds an association-rule mining pipeline using Apriori and FP-Growth-style validation workflows.
+
+It includes:
+
+- Synthetic point-of-sale basket generation
+- 8,000 baskets with 28 products
+- Binary basket encoding and sparse-matrix comparison
+- Frequent itemset discovery with Apriori
+- Association-rule support, confidence, lift, and redundancy analysis
+- Threshold sensitivity and algorithm cross-checks
+- Cross-sell recommendations and export for reporting
+
+**Key libraries:** `pandas`, `numpy`, `matplotlib`, `scipy`, `networkx`, `mlxtend`
+
+Supporting Lab 4 deliverables:
+
+- [`Lab4_Market Basket Cross-Sell Dashboard.html`](Lab4_Market%20Basket%20Cross-Sell%20Dashboard.html) — interactive HTML dashboard with lift affinity, association rules, and a category co-purchase network
+- [`Lab4_Market_Basket_PowerBI.pbix`](Lab4_Market_Basket_PowerBI.pbix) — Power BI report
+- [`Lab4_Market_Basket_Report_Final.pdf`](Lab4_Market_Basket_Report_Final.pdf) — final Lab 4 report
+
+## Repository Structure
+
+```text
+Marketing_Analytics/
+├── Lab2_improvised_Funnel_EDA.ipynb
+├── Lab3_RFM_KMeans_Tableau_Report.pdf
+├── Lab4_Market_Basket_Apriori.ipynb
+├── Lab4_Market Basket Cross-Sell Dashboard.html
+├── Lab4_Market_Basket_PowerBI.pbix
+├── Lab4_Market_Basket_Report_Final.pdf
+└── README.md
+```
+
+## Viewing and Running the Files
+
+### Jupyter notebooks
+
+Install the required libraries in a Python environment:
+
+```bash
+pip install pandas numpy matplotlib seaborn scipy networkx mlxtend
+```
+
+Start Jupyter and open a notebook:
+
+```bash
+jupyter notebook
+```
+
+Then open `Lab2_improvised_Funnel_EDA.ipynb` or `Lab4_Market_Basket_Apriori.ipynb`. Both notebooks generate their analysis data internally and write supporting CSV files to the working directory when the relevant cells are executed.
+
+### Interactive dashboard
+
+Open [`Lab4_Market Basket Cross-Sell Dashboard.html`](Lab4_Market%20Basket%20Cross-Sell%20Dashboard.html) directly in a browser. It is a standalone HTML dashboard and does not require a server.
+
+### Reports and Power BI
+
+- Open the PDF files with any PDF reader.
+- Open [`Lab4_Market_Basket_PowerBI.pbix`](Lab4_Market_Basket_PowerBI.pbix) with Microsoft Power BI Desktop.
 
 ## Repository Status
 
-This is a basic project structure for Marketing Analytics course submissions and related work.
+This repository is used for academic and learning purposes. Files may be updated, revised, or expanded as course work progresses.
