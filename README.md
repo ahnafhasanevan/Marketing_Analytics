@@ -1,6 +1,6 @@
 # Marketing Analytics Course Repository
 
-This repository contains course assignments and supporting outputs for **DS 4115 Marketing Analytics**. It brings together digital funnel analysis, customer segmentation, market-basket analysis, dashboards, and final reports created during the course.
+This repository contains course assignments and supporting outputs for **DS 4115 Marketing Analytics**. It brings together digital funnel analysis, customer segmentation, market-basket analysis, subscription churn prediction, dashboards, and final reports created during the course.
 
 ## Course Work
 
@@ -46,6 +46,23 @@ Supporting Lab 4 deliverables:
 - [`Lab4_Market_Basket_PowerBI.pbix`](Lab4_Market_Basket_PowerBI.pbix) — Power BI report
 - [`Lab4_Market_Basket_Report_Final.pdf`](Lab4_Market_Basket_Report_Final.pdf) — final Lab 4 report
 
+### Lab 5 — Subscription Churn Prediction with SHAP
+
+[`Lab5_Subscription_Churn_SHAP.ipynb`](Lab5_Subscription_Churn_SHAP.ipynb) develops a machine-learning workflow for predicting subscription customer churn and interpreting model predictions.
+
+The work covers:
+
+- Subscription customer churn data preparation and exploratory analysis
+- Feature engineering and preprocessing
+- Training and evaluation of churn prediction models
+- Model performance comparison
+- Feature-importance analysis using SHAP values
+- Interpretation of the factors that contribute to customer churn
+
+**Key libraries:** `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `shap`
+
+[`Lab5_Churn_Prediction_Report.pdf`](Lab5_Churn_Prediction_Report.pdf) presents the complete Lab 5 findings and recommendations.
+
 ## Repository Structure
 
 ```text
@@ -56,6 +73,8 @@ Marketing_Analytics/
 ├── Lab4_Market Basket Cross-Sell Dashboard.html
 ├── Lab4_Market_Basket_PowerBI.pbix
 ├── Lab4_Market_Basket_Report_Final.pdf
+├── Lab5_Subscription_Churn_SHAP.ipynb
+├── Lab5_Churn_Prediction_Report.pdf
 └── README.md
 ```
 
@@ -66,7 +85,7 @@ Marketing_Analytics/
 Install the required libraries in a Python environment:
 
 ```bash
-pip install pandas numpy matplotlib seaborn scipy networkx mlxtend
+pip install pandas numpy matplotlib seaborn scipy networkx mlxtend scikit-learn shap
 ```
 
 Start Jupyter and open a notebook:
@@ -75,7 +94,7 @@ Start Jupyter and open a notebook:
 jupyter notebook
 ```
 
-Then open `Lab2_improvised_Funnel_EDA.ipynb` or `Lab4_Market_Basket_Apriori.ipynb`. Both notebooks generate their analysis data internally and write supporting CSV files to the working directory when the relevant cells are executed.
+You can open `Lab2_improvised_Funnel_EDA.ipynb`, `Lab4_Market_Basket_Apriori.ipynb`, or `Lab5_Subscription_Churn_SHAP.ipynb`. The Lab 2 and Lab 4 notebooks generate their analysis data internally and write supporting CSV files to the working directory when relevant cells are executed.
 
 ### Interactive dashboard
 
