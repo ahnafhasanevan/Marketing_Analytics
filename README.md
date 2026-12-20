@@ -63,6 +63,19 @@ The work covers:
 
 [`Lab5_Churn_Prediction_Report.pdf`](Lab5_Churn_Prediction_Report.pdf) presents the complete Lab 5 findings and recommendations.
 
+### Lab 6 — Customer Lifetime Value and Seasonal Demand Forecasting
+
+[`Lab6_CLV_Prophet_Forecasting.ipynb`](Lab6_CLV_Prophet_Forecasting.ipynb) generates synthetic transaction data, estimates 12-month customer lifetime value with BG/NBD and Gamma-Gamma models, and forecasts 90 days of daily revenue with Prophet.
+
+The notebook generates Power BI input files in `lab6_data`:
+
+- `customer_clv_12m_forecast.csv` — customer-level CLV estimates and tiers
+- `seasonal_demand_prophet_forecast.csv` — historical and forecast daily revenue with prediction intervals
+
+[`Lab6_CLV_Prophet_PowerBI.pbix`](Lab6_CLV_Prophet_PowerBI.pbix) contains the Power BI report, and [`Lab6_CLV_Prophet_Report.pdf`](Lab6_CLV_Prophet_Report.pdf) presents the Lab 6 analysis and findings.
+
+**Key libraries:** `pandas`, `numpy`, `lifetimes`, `prophet`
+
 ## Repository Structure
 
 ```text
@@ -75,6 +88,9 @@ Marketing_Analytics/
 ├── Lab4_Market_Basket_Report_Final.pdf
 ├── Lab5_Subscription_Churn_SHAP.ipynb
 ├── Lab5_Churn_Prediction_Report.pdf
+├── Lab6_CLV_Prophet_Forecasting.ipynb
+├── Lab6_CLV_Prophet_PowerBI.pbix
+├── Lab6_CLV_Prophet_Report.pdf
 └── README.md
 ```
 
@@ -85,7 +101,7 @@ Marketing_Analytics/
 Install the required libraries in a Python environment:
 
 ```bash
-pip install pandas numpy matplotlib seaborn scipy networkx mlxtend scikit-learn shap
+pip install pandas numpy matplotlib seaborn scipy networkx mlxtend scikit-learn shap lifetimes prophet
 ```
 
 Start Jupyter and open a notebook:
@@ -94,7 +110,7 @@ Start Jupyter and open a notebook:
 jupyter notebook
 ```
 
-You can open `Lab2_improvised_Funnel_EDA.ipynb`, `Lab4_Market_Basket_Apriori.ipynb`, or `Lab5_Subscription_Churn_SHAP.ipynb`. The Lab 2 and Lab 4 notebooks generate their analysis data internally and write supporting CSV files to the working directory when relevant cells are executed.
+You can open `Lab2_improvised_Funnel_EDA.ipynb`, `Lab4_Market_Basket_Apriori.ipynb`, `Lab5_Subscription_Churn_SHAP.ipynb`, or `Lab6_CLV_Prophet_Forecasting.ipynb`. The Lab 2 and Lab 4 notebooks generate their analysis data internally and write supporting CSV files to the working directory when relevant cells are executed. Lab 6 generates its synthetic transaction data and Power BI forecast inputs in `lab6_data`; run the notebook from the top, then use `customer_clv_12m_forecast.csv` and `seasonal_demand_prophet_forecast.csv` in Power BI.
 
 ### Interactive dashboard
 
@@ -104,6 +120,7 @@ Open [`Lab4_Market Basket Cross-Sell Dashboard.html`](Lab4_Market%20Basket%20Cro
 
 - Open the PDF files with any PDF reader.
 - Open [`Lab4_Market_Basket_PowerBI.pbix`](Lab4_Market_Basket_PowerBI.pbix) with Microsoft Power BI Desktop.
+- Open [`Lab6_CLV_Prophet_PowerBI.pbix`](Lab6_CLV_Prophet_PowerBI.pbix) with Microsoft Power BI Desktop after generating the Lab 6 CSV inputs.
 
 ## Repository Status
 
