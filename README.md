@@ -1,6 +1,6 @@
 # Marketing Analytics Course Repository
 
-This repository contains course assignments and supporting outputs for **DS 4115 Marketing Analytics**. It brings together digital funnel analysis, customer segmentation, market-basket analysis, subscription churn prediction, dashboards, and final reports created during the course.
+This repository contains course assignments and supporting outputs for **DS 4115 Marketing Analytics**. It brings together digital funnel analysis, customer segmentation, market-basket analysis, subscription churn prediction, customer lifetime value forecasting, A/B testing, dashboards, and final reports created during the course.
 
 ## Course Work
 
@@ -76,6 +76,25 @@ The notebook generates Power BI input files in `lab6_data`:
 
 **Key libraries:** `pandas`, `numpy`, `lifetimes`, `prophet`
 
+### Lab 7 — A/B Testing, Power Analysis, and Hypothesis Testing
+
+[`Lab7_AB_Testing_Power_Stats.ipynb`](Lab7_AB_Testing_Power_Stats.ipynb) evaluates a simulated website redesign experiment comparing a control group with a treatment group.
+
+The notebook covers:
+
+- Synthetic A/B test dataset generation
+- Sample-size and statistical-power analysis
+- Chi-square testing for conversion outcomes
+- Confidence intervals for conversion rates
+- Welch's two-sample t-test for revenue
+- Confidence intervals for revenue differences
+- Export of summary results for spreadsheet verification
+- A stakeholder-facing experiment decision
+
+[`Lab7_AB_Verification.ipynb`](Lab7_AB_Verification.ipynb) provides a verification workflow for reviewing and confirming the A/B test statistics. [`Lab7_AB_Testing_Report.pdf`](Lab7_AB_Testing_Report.pdf) presents the complete Lab 7 findings and recommendations.
+
+**Key libraries:** `pandas`, `numpy`, `scipy`, `statsmodels`
+
 ## Repository Structure
 
 ```text
@@ -91,6 +110,9 @@ Marketing_Analytics/
 ├── Lab6_CLV_Prophet_Forecasting.ipynb
 ├── Lab6_CLV_Prophet_PowerBI.pbix
 ├── Lab6_CLV_Prophet_Report.pdf
+├── Lab7_AB_Testing_Power_Stats.ipynb
+├── Lab7_AB_Verification.ipynb
+├── Lab7_AB_Testing_Report.pdf
 └── README.md
 ```
 
@@ -101,7 +123,7 @@ Marketing_Analytics/
 Install the required libraries in a Python environment:
 
 ```bash
-pip install pandas numpy matplotlib seaborn scipy networkx mlxtend scikit-learn shap lifetimes prophet
+pip install pandas numpy matplotlib seaborn scipy networkx mlxtend scikit-learn shap lifetimes prophet statsmodels
 ```
 
 Start Jupyter and open a notebook:
@@ -110,7 +132,7 @@ Start Jupyter and open a notebook:
 jupyter notebook
 ```
 
-You can open `Lab2_improvised_Funnel_EDA.ipynb`, `Lab4_Market_Basket_Apriori.ipynb`, `Lab5_Subscription_Churn_SHAP.ipynb`, or `Lab6_CLV_Prophet_Forecasting.ipynb`. The Lab 2 and Lab 4 notebooks generate their analysis data internally and write supporting CSV files to the working directory when relevant cells are executed. Lab 6 generates its synthetic transaction data and Power BI forecast inputs in `lab6_data`; run the notebook from the top, then use `customer_clv_12m_forecast.csv` and `seasonal_demand_prophet_forecast.csv` in Power BI.
+You can open `Lab2_improvised_Funnel_EDA.ipynb`, `Lab4_Market_Basket_Apriori.ipynb`, `Lab5_Subscription_Churn_SHAP.ipynb`, `Lab6_CLV_Prophet_Forecasting.ipynb`, or either Lab 7 notebook. The Lab 2 and Lab 4 notebooks generate their analysis data internally and write supporting CSV files to the working directory when relevant cells are executed. Lab 6 generates its synthetic transaction data and Power BI forecast inputs in `lab6_data`; run the notebook from the top, then use `customer_clv_12m_forecast.csv` and `seasonal_demand_prophet_forecast.csv` in Power BI. Run the Lab 7 notebooks from the top to generate and verify the synthetic experiment data and analysis results.
 
 ### Interactive dashboard
 
