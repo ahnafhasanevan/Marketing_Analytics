@@ -1,104 +1,149 @@
-# Marketing Analytics Course Repository
+# Marketing Analytics Laboratory Portfolio
 
-This repository contains course assignments and supporting outputs for **DS 4115 Marketing Analytics**. It brings together digital funnel analysis, customer segmentation, market-basket analysis, subscription churn prediction, customer lifetime value forecasting, A/B testing, dashboards, and final reports created during the course.
+This repository contains the laboratory assignments for **DS 4115 Marketing Analytics**. It presents an end-to-end marketing analytics workflow covering exploratory analysis, customer segmentation, market basket analysis, churn modeling, lifetime value forecasting, experimentation, and causal inference.
 
-## Course Work
+The projects combine Python-based analysis, statistical methods, machine learning, Power BI/Tableau reporting, interactive dashboards, and written reports.
 
-### Lab 2 — Digital Conversion Funnel EDA
+## Laboratory Overview
 
-[`Lab2_improvised_Funnel_EDA.ipynb`](Lab2_improvised_Funnel_EDA.ipynb) uses synthetic GA4-style session logs to analyze a digital conversion funnel.
+| Lab | Topic | Primary Work |
+|---|---|---|
+| Lab 1 | Marketing Analytics Report | Foundational marketing analytics report and course deliverable. |
+| Lab 2 | Digital Conversion Funnel EDA | Constructed and analyzed a digital conversion funnel from synthetic session data. |
+| Lab 3 | RFM Segmentation and Tableau | Segmented customers using RFM metrics and K-Means, then reported the results. |
+| Lab 4 | Market Basket and Cross-Sell | Applied Apriori and FP-Growth validation to identify frequently co-purchased products. |
+| Lab 5 | Subscription Churn Prediction | Built and compared churn models, addressed class imbalance, and explained predictions with SHAP. |
+| Lab 6 | Customer Lifetime Value and Demand | Estimated customer lifetime value and forecasted seasonal revenue with BG/NBD, Gamma-Gamma, and Prophet. |
+| Lab 7 | A/B Testing and Hypothesis Testing | Evaluated a simulated website experiment using power analysis, conversion tests, revenue tests, and confidence intervals. |
+| Lab 8 | Causal Inference | Estimated campaign impact using propensity score matching and difference-in-differences. |
 
-It includes:
+## Lab 1: Marketing Analytics Report
 
-- Generation of 20,000 reproducible synthetic sessions
-- Funnel stages: session start → add to cart → purchase
-- Conversion and step-to-step drop-off calculations
-- Missing-value detection and median imputation
-- Device-category and engagement analysis
-- Correlation analysis and visualization
-- Data-quality validation checks
+[`Lab 1 Report.pdf`](Lab%201%20Report.pdf) presents the course's first laboratory report and establishes the foundational analysis and reporting format used throughout the portfolio.
+
+**Deliverable:** Final PDF report
+
+## Lab 2: Digital Conversion Funnel EDA
+
+[`Lab2_improvised_Funnel_EDA.ipynb`](Lab2_improvised_Funnel_EDA.ipynb) analyzes a simulated GA4-style digital funnel.
+
+- Generated 20,000 reproducible synthetic sessions.
+- Tracked progression through session start, add-to-cart, and purchase stages.
+- Calculated stage conversion rates and step-to-step drop-off.
+- Audited missing values and applied median imputation.
+- Compared behavior by device category and engagement level.
+- Examined correlations and validated the cleaned dataset.
+
+**Deliverable:** Jupyter notebook
 
 **Key libraries:** `pandas`, `numpy`, `matplotlib`, `seaborn`
 
-### Lab 3 — RFM Segmentation and Tableau Reporting
+## Lab 3: RFM Segmentation and Tableau Reporting
 
-[`Lab3_RFM_KMeans_Tableau_Report.pdf`](Lab3_RFM_KMeans_Tableau_Report.pdf) is the final Lab 3 report covering RFM-based customer segmentation and K-Means clustering.
+[`Lab3_RFM_KMeans_Tableau_Report.pdf`](Lab3_RFM_KMeans_Tableau_Report.pdf) presents the Lab 3 RFM customer segmentation analysis.
 
-### Lab 4 — Market Basket and Cross-Sell Analysis
+- Calculated recency, frequency, and monetary-value customer metrics.
+- Applied K-Means clustering to identify distinct customer segments.
+- Prepared Tableau-compatible outputs and interpreted segment behavior.
+- Connected customer segments to practical marketing and retention actions.
 
-[`Lab4_Market_Basket_Apriori.ipynb`](Lab4_Market_Basket_Apriori.ipynb) builds an association-rule mining pipeline using Apriori and FP-Growth-style validation workflows.
+**Deliverable:** Final PDF report
 
-It includes:
+## Lab 4: Market Basket and Cross-Sell Analysis
 
-- Synthetic point-of-sale basket generation
-- 8,000 baskets with 28 products
-- Binary basket encoding and sparse-matrix comparison
-- Frequent itemset discovery with Apriori
-- Association-rule support, confidence, lift, and redundancy analysis
-- Threshold sensitivity and algorithm cross-checks
-- Cross-sell recommendations and export for reporting
+[`Lab4_Market_Basket_Apriori.ipynb`](Lab4_Market_Basket_Apriori.ipynb) implements a retail cross-sell intelligence pipeline.
+
+- Generated 8,000 synthetic transactions across 28 products.
+- Encoded baskets as a binary sparse matrix.
+- Discovered frequent itemsets with Apriori.
+- Evaluated association rules using support, confidence, lift, and redundancy measures.
+- Cross-checked results against FP-Growth and threshold sensitivity.
+- Exported findings for dashboard reporting and cross-sell recommendations.
+
+Supporting deliverables:
+
+- [`Lab4_Market_Basket_PowerBI.pbix`](Lab4_Market_Basket_PowerBI.pbix) - interactive Power BI report.
+- [`Lab4_Market Basket Cross-Sell Dashboard.html`](Lab4_Market%20Basket%20Cross-Sell%20Dashboard.html) - standalone HTML dashboard containing lift affinity and a product co-purchase network.
+- [`Lab4_Market_Basket_Report_Final.pdf`](Lab4_Market_Basket_Report_Final.pdf) - complete written findings.
 
 **Key libraries:** `pandas`, `numpy`, `matplotlib`, `scipy`, `networkx`, `mlxtend`
 
-Supporting Lab 4 deliverables:
+## Lab 5: Subscription Churn Prediction
 
-- [`Lab4_Market Basket Cross-Sell Dashboard.html`](Lab4_Market%20Basket%20Cross-Sell%20Dashboard.html) — interactive HTML dashboard with lift affinity, association rules, and a category co-purchase network
-- [`Lab4_Market_Basket_PowerBI.pbix`](Lab4_Market_Basket_PowerBI.pbix) — Power BI report
-- [`Lab4_Market_Basket_Report_Final.pdf`](Lab4_Market_Basket_Report_Final.pdf) — final Lab 4 report
+[`Lab5_Subscription_Churn_SHAP.ipynb`](Lab5_Subscription_Churn_SHAP.ipynb) develops and interprets a subscription churn prediction workflow.
 
-### Lab 5 — Subscription Churn Prediction with SHAP
+- Prepared and explored a synthetic subscription customer dataset.
+- Encoded categorical features and evaluated multiple model configurations.
+- Applied SMOTE to address class imbalance in training.
+- Compared logistic regression and gradient boosting performance.
+- Used ROC-AUC and classification metrics to assess predictive quality.
+- Applied SHAP values to explain the variables that influence churn predictions.
 
-[`Lab5_Subscription_Churn_SHAP.ipynb`](Lab5_Subscription_Churn_SHAP.ipynb) develops a machine-learning workflow for predicting subscription customer churn and interpreting model predictions.
-
-The work covers:
-
-- Subscription customer churn data preparation and exploratory analysis
-- Feature engineering and preprocessing
-- Training and evaluation of churn prediction models
-- Model performance comparison
-- Feature-importance analysis using SHAP values
-- Interpretation of the factors that contribute to customer churn
+[`Lab5_Churn_Prediction_Report.pdf`](Lab5_Churn_Prediction_Report.pdf) summarizes the analysis and business implications.
 
 **Key libraries:** `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `shap`
 
-[`Lab5_Churn_Prediction_Report.pdf`](Lab5_Churn_Prediction_Report.pdf) presents the complete Lab 5 findings and recommendations.
+## Lab 6: Customer Lifetime Value and Revenue Forecasting
 
-### Lab 6 — Customer Lifetime Value and Seasonal Demand Forecasting
+[`Lab6_CLV_Prophet_Forecasting.ipynb`](Lab6_CLV_Prophet_Forecasting.ipynb) combines customer-level value estimation with demand forecasting.
 
-[`Lab6_CLV_Prophet_Forecasting.ipynb`](Lab6_CLV_Prophet_Forecasting.ipynb) generates synthetic transaction data, estimates 12-month customer lifetime value with BG/NBD and Gamma-Gamma models, and forecasts 90 days of daily revenue with Prophet.
+- Generated synthetic transaction data.
+- Built a weekly purchase summary for probability-based purchasing models.
+- Used BG/NBD to estimate repeat-purchase behavior.
+- Used a Gamma-Gamma model to estimate expected transaction value.
+- Produced discounted 12-month customer lifetime value estimates.
+- Fit Prophet to forecast 90 days of daily revenue with seasonal patterns and prediction intervals.
+- Exported customer CLV and forecast tables for Power BI.
 
-The notebook generates Power BI input files in `lab6_data`:
+Supporting deliverables:
 
-- `customer_clv_12m_forecast.csv` — customer-level CLV estimates and tiers
-- `seasonal_demand_prophet_forecast.csv` — historical and forecast daily revenue with prediction intervals
-
-[`Lab6_CLV_Prophet_PowerBI.pbix`](Lab6_CLV_Prophet_PowerBI.pbix) contains the Power BI report, and [`Lab6_CLV_Prophet_Report.pdf`](Lab6_CLV_Prophet_Report.pdf) presents the Lab 6 analysis and findings.
+- [`Lab6_CLV_Prophet_PowerBI.pbix`](Lab6_CLV_Prophet_PowerBI.pbix) - Power BI dashboard.
+- [`Lab6_CLV_Prophet_Report.pdf`](Lab6_CLV_Prophet_Report.pdf) - final report.
 
 **Key libraries:** `pandas`, `numpy`, `lifetimes`, `prophet`
 
-### Lab 7 — A/B Testing, Power Analysis, and Hypothesis Testing
+## Lab 7: A/B Testing and Statistical Validation
 
-[`Lab7_AB_Testing_Power_Stats.ipynb`](Lab7_AB_Testing_Power_Stats.ipynb) evaluates a simulated website redesign experiment comparing a control group with a treatment group.
+[`Lab7_AB_Testing_Power_Stats.ipynb`](Lab7_AB_Testing_Power_Stats.ipynb) evaluates a simulated website redesign experiment.
 
-The notebook covers:
+- Generated control and treatment-group data.
+- Conducted sample-size and statistical-power analysis.
+- Applied a chi-square test to compare conversion outcomes.
+- Calculated confidence intervals for conversion rates.
+- Used Welch's two-sample t-test to compare revenue.
+- Calculated confidence intervals for the difference in revenue.
+- Reached a stakeholder-facing experiment decision.
 
-- Synthetic A/B test dataset generation
-- Sample-size and statistical-power analysis
-- Chi-square testing for conversion outcomes
-- Confidence intervals for conversion rates
-- Welch's two-sample t-test for revenue
-- Confidence intervals for revenue differences
-- Export of summary results for spreadsheet verification
-- A stakeholder-facing experiment decision
-
-[`Lab7_AB_Verification.ipynb`](Lab7_AB_Verification.ipynb) provides a verification workflow for reviewing and confirming the A/B test statistics. [`Lab7_AB_Testing_Report.pdf`](Lab7_AB_Testing_Report.pdf) presents the complete Lab 7 findings and recommendations.
+[`Lab7_AB_Verification.ipynb`](Lab7_AB_Verification.ipynb) provides an independent verification workflow for the power analysis and hypothesis-test calculations. [`Lab7_AB_Testing_Report.pdf`](Lab7_AB_Testing_Report.pdf) presents the complete findings.
 
 **Key libraries:** `pandas`, `numpy`, `scipy`, `statsmodels`
+
+## Lab 8: Causal Inference with PSM and Difference-in-Differences
+
+[`Lab_8_Causal-Inference.ipynb`](Lab_8_Causal-Inference.ipynb) estimates the causal impact of a customer campaign when treatment is not randomly assigned.
+
+- Generated 2,400 customers with region, pre-period spend, prior visits, loyalty tenure, and campaign exposure.
+- Estimated propensity scores with logistic regression.
+- Performed 1:1 nearest-neighbor propensity score matching.
+- Used standardized mean differences to assess covariate balance before and after matching.
+- Estimated campaign effects with difference-in-differences using clustered standard errors.
+- Compared naive DiD results with PSM-adjusted DiD.
+- Examined causal lift across regions and included a dashboard preview.
+
+In the saved notebook, matching produced 309 treated-control pairs. The standardized mean difference for propensity score decreased from approximately 0.9993 to 0.0002, and the PSM-adjusted DiD estimate was approximately **14.61 in spend**, with a **95% confidence interval of 12.91 to 16.30**.
+
+Supporting deliverables:
+
+- [`Lab8_Causal_Inference_Report.pdf`](Lab8_Causal_Inference_Report.pdf) - final written report.
+- [`Lab_8_Causal-Inference.pbit`](Lab_8_Causal-Inference.pbit) - Power BI template for dashboard reconstruction.
+
+**Key libraries:** `pandas`, `numpy`, `scikit-learn`, `statsmodels`, `matplotlib`
 
 ## Repository Structure
 
 ```text
 Marketing_Analytics/
+├── Lab 1 Report.pdf
 ├── Lab2_improvised_Funnel_EDA.ipynb
 ├── Lab3_RFM_KMeans_Tableau_Report.pdf
 ├── Lab4_Market_Basket_Apriori.ipynb
@@ -113,37 +158,41 @@ Marketing_Analytics/
 ├── Lab7_AB_Testing_Power_Stats.ipynb
 ├── Lab7_AB_Verification.ipynb
 ├── Lab7_AB_Testing_Report.pdf
+├── Lab_8_Causal-Inference.ipynb
+├── Lab_8_Causal-Inference.pbit
+├── Lab8_Causal_Inference_Report.pdf
 └── README.md
 ```
 
-## Viewing and Running the Files
+## Viewing and Running the Projects
 
 ### Jupyter notebooks
 
-Install the required libraries in a Python environment:
+Create a Python environment and install the shared dependencies:
 
 ```bash
 pip install pandas numpy matplotlib seaborn scipy networkx mlxtend scikit-learn shap lifetimes prophet statsmodels
 ```
 
-Start Jupyter and open a notebook:
+Open Jupyter:
 
 ```bash
 jupyter notebook
 ```
 
-You can open `Lab2_improvised_Funnel_EDA.ipynb`, `Lab4_Market_Basket_Apriori.ipynb`, `Lab5_Subscription_Churn_SHAP.ipynb`, `Lab6_CLV_Prophet_Forecasting.ipynb`, or either Lab 7 notebook. The Lab 2 and Lab 4 notebooks generate their analysis data internally and write supporting CSV files to the working directory when relevant cells are executed. Lab 6 generates its synthetic transaction data and Power BI forecast inputs in `lab6_data`; run the notebook from the top, then use `customer_clv_12m_forecast.csv` and `seasonal_demand_prophet_forecast.csv` in Power BI. Run the Lab 7 notebooks from the top to generate and verify the synthetic experiment data and analysis results.
+Run each notebook from the top so that generated datasets, intermediate tables, model outputs, and visualizations are created in the intended order.
 
 ### Interactive dashboard
 
-Open [`Lab4_Market Basket Cross-Sell Dashboard.html`](Lab4_Market%20Basket%20Cross-Sell%20Dashboard.html) directly in a browser. It is a standalone HTML dashboard and does not require a server.
+Open [`Lab4_Market Basket Cross-Sell Dashboard.html`](Lab4_Market%20Basket%20Cross-Sell%20Dashboard.html) directly in a browser. The file is self-contained and does not require a local server.
 
-### Reports and Power BI
+### Reports and BI files
 
-- Open the PDF files with any PDF reader.
-- Open [`Lab4_Market_Basket_PowerBI.pbix`](Lab4_Market_Basket_PowerBI.pbix) with Microsoft Power BI Desktop.
-- Open [`Lab6_CLV_Prophet_PowerBI.pbix`](Lab6_CLV_Prophet_PowerBI.pbix) with Microsoft Power BI Desktop after generating the Lab 6 CSV inputs.
+- Open PDF reports with any PDF reader.
+- Open the `.pbix` files in Microsoft Power BI Desktop.
+- Open [`Lab_8_Causal-Inference.pbit`](Lab_8_Causal-Inference.pbit) in Microsoft Power BI Desktop to reconstruct the Lab 8 reporting template.
+- The Lab 6 notebook generates the CSV inputs used by its Power BI project.
 
-## Repository Status
+## Academic Context
 
-This repository is used for academic and learning purposes. Files may be updated, revised, or expanded as course work progresses.
+This repository is maintained for academic and learning purposes. The analyses use synthetic or course-provided datasets unless stated otherwise, and results should be interpreted as demonstrations of marketing analytics methods.
